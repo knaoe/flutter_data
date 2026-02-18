@@ -166,7 +166,7 @@ and execute a code generation build again.
             type: '${DataHelpers.internalTypeFor(rel['type']!)}',
             kind: '${rel['kind']}',
             ${rel['serialize'] != null ? 'serialize: ${rel['serialize']},' : ''}
-            instance: (_) => (_ as $className).${rel['name']},
+            instance: (e) => (e as $className).${rel['name']},
           )''',
     };
 
@@ -268,7 +268,7 @@ mixin _\$${className}Adapter on Adapter<$className> {
 }
 
 final _${classNameLower}Finders = <String, dynamic>{
-  ${finders.map((f) => '''  '$f': (_) => _.$f,''').join('\n')}
+  ${finders.map((f) => '''  '$f': (a) => a.$f,''').join('\n')}
 };
 
 class \$${className}Adapter = Adapter<$className> with _\$${className}Adapter, ${mixins.join(', ')};
